@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0a0a0a;
+  --pixel-grid: #1a1a1a;
+  --border-pixel: #333;
+  --text-primary: #fff;
+  --text-secondary: #aaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Press Start 2P', cursive;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Pixel-crisp rendering */
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel border utility */
+.pixel-border {
+  border: 2px solid var(--border-pixel);
+  box-shadow:
+    inset -2px -2px 0 rgba(0, 0, 0, 0.3),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Pixel grid background */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(var(--pixel-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pixel-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scanlines effect - subtle CRT scanlines */
+.scanlines {
+  position: relative;
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.08),
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px,
+      transparent 2px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Integer scaling helpers */
+.scale-2x {
+  transform: scale(2);
+  transform-origin: top left;
+}
+
+.scale-3x {
+  transform: scale(3);
+  transform-origin: top left;
+}
+
+.scale-4x {
+  transform: scale(4);
+  transform-origin: top left;
+}
+
+/* Link styles */
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* Intro overlay animations */
+
+/* Sprite sheet animation - 8 frames horizontal */
+@keyframes hammer-sprite {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Debris falling animation */
+@keyframes debris-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--debris-x, 0), 400px) rotate(var(--debris-rotate, 180deg));
+    opacity: 0;
+  }
+}
+
+/* Subtle screen shake on break */
+@keyframes screen-shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-2px);
+  }
+
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* Animation utility classes */
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.hammer-animate {
+  animation: hammer-sprite 1.2s steps(8) infinite;
+}
+
+.debris-particle {
+  --debris-x: calc((var(--particle-index, 0) % 5 - 2) * 30px);
+  --debris-rotate: calc(180deg + var(--particle-index, 0) * 45deg);
+  animation: debris-fall 0.8s ease-in forwards;
+}
+
+.screen-shake {
+  animation: screen-shake 0.3s ease-in-out;
+}
